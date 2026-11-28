@@ -22,16 +22,17 @@ describe("resolveRecipeImageUrl", () => {
     );
   });
 
-  it("normalizes asset paths and bare filenames into assets/recipes/", () => {
-    expect(resolveRecipeImageUrl("szakszuka.png")).toBe("assets/recipes/szakszuka.png");
+  it("normalizes asset paths, bare filenames, and legacy .png names into assets/recipes/*.webp", () => {
+    expect(resolveRecipeImageUrl("szakszuka.webp")).toBe("assets/recipes/szakszuka.webp");
+    expect(resolveRecipeImageUrl("szakszuka.png")).toBe("assets/recipes/szakszuka.webp");
     expect(resolveRecipeImageUrl("assets/recipes/szakszuka.png")).toBe(
-      "assets/recipes/szakszuka.png",
+      "assets/recipes/szakszuka.webp",
     );
     expect(resolveRecipeImageUrl("/assets/recipes/szakszuka.png")).toBe(
-      "assets/recipes/szakszuka.png",
+      "assets/recipes/szakszuka.webp",
     );
     expect(resolveRecipeImageUrl("foo/bar/assets/recipes/szakszuka.png")).toBe(
-      "assets/recipes/szakszuka.png",
+      "assets/recipes/szakszuka.webp",
     );
   });
 });
@@ -59,7 +60,7 @@ describe("RecipeModel.toRecipe", () => {
     expect(recipe.protein).toBe(32);
     expect(recipe.servings).toBe(1);
     expect(recipe.mealType).toEqual(["Śniadanie"]);
-    expect(recipe.imageUrl).toBe("assets/recipes/omlet-losos-szpinak.png");
+    expect(recipe.imageUrl).toBe("assets/recipes/omlet-losos-szpinak.webp");
     expect(recipe.createdAt).toBe(mockDate);
     expect(recipe.ingredients).toEqual([]);
   });

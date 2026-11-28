@@ -85,7 +85,7 @@ export class RecipeService {
     const now = new Date();
     const normalized = {
       ...recipe,
-      imageUrl: recipe.imageUrl || "fallback-plate.png",
+      imageUrl: recipe.imageUrl || "fallback-plate.webp",
       createdAt: now,
       updatedAt: now,
     };

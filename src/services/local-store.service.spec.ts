@@ -101,7 +101,7 @@ describe("LocalStoreService", () => {
     const loaded = service.getRecipes();
     expect(loaded).toHaveLength(1);
     expect(loaded[0].uid).toBe("custom-rec-1");
-    expect(loaded[0].imageUrl).toBe("assets/recipes/szakszuka.png");
+    expect(loaded[0].imageUrl).toBe("assets/recipes/szakszuka.webp");
     expect(loaded[0].createdAt).toBeInstanceOf(Date);
 
     service.resetAllToSeed();

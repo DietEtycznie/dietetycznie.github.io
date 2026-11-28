@@ -3,6 +3,7 @@ import { Component, inject, OnDestroy, OnInit } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { MatIconModule } from "@angular/material/icon";
 import { MatSelectModule } from "@angular/material/select";
+import { Meta, Title } from "@angular/platform-browser";
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { combineLatest, Subscription, switchMap } from "rxjs";
 import { DietPlan, WEEK_DAYS } from "../../../models/diet-plan.model";
@@ -51,6 +52,8 @@ export class RecipeDetailsComponent implements OnInit, OnDestroy {
   private userService = inject(UserService);
   private authService = inject(AuthService);
   private dietPlanService = inject(DietPlanService);
+  private titleService = inject(Title);
+  private metaService = inject(Meta);
 
   private sub = new Subscription();
 
@@ -94,6 +97,15 @@ export class RecipeDetailsComponent implements OnInit, OnDestroy {
         this.currentUserId = user?.uid ?? null;
 
         if (recipe) {
+          this.titleService.setTitle(`${recipe.name} — DietEtycznie`);
+          this.metaService.updateTag({
+            name: "description",
+            content:
+              `${recipe.name}: ${recipe.calories} kcal (B: ${recipe.protein}g, W: ${recipe.carbs}g, T: ${recipe.fat}g). ${recipe.description}`.slice(
+                0,
+                160,
+              ),
+          });
           this.servings = recipe.servings || 1;
           this.checkedIngredients.clear();
           this.checkedSteps.clear();
