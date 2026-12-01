@@ -23,6 +23,7 @@ describe("App routing table (Polish paths & legacy redirects)", () => {
       const route = byPath(path);
       expect(route, `Expected route '${path}' to exist`).toBeDefined();
       expect(typeof route?.loadComponent).toBe("function");
+      expect(typeof route?.title, `Expected Polish title on route '${path}'`).toBe("string");
     }
   });
 

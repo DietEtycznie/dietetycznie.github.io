@@ -46,4 +46,12 @@ describe("PWA configuration integrity", () => {
     expect(config.assetGroups.map((g) => g.name)).toContain("app");
     expect(config.assetGroups.map((g) => g.name)).toContain("assets");
   });
+
+  it("ships SEO assets (robots.txt, sitemap.xml, og-image.png) alongside WebP catalog assets", () => {
+    expect(existsSync(resolve(rootDir, "src/robots.txt"))).toBe(true);
+    expect(existsSync(resolve(rootDir, "src/sitemap.xml"))).toBe(true);
+    expect(existsSync(resolve(rootDir, "src/assets/og-image.png"))).toBe(true);
+    expect(existsSync(resolve(rootDir, "src/assets/home_banner.webp"))).toBe(true);
+    expect(existsSync(resolve(rootDir, "src/assets/dietitian-cutout.webp"))).toBe(true);
+  });
 });

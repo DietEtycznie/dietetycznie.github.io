@@ -23,7 +23,7 @@
   display: flex;
   align-items: center;
   background-color: #ebeef3;
-  background-image: url("../../../assets/home_banner.png");
+  background-image: url("../../../assets/home_banner.webp");
   background-size: cover;
   background-position: 22% center;
   background-repeat: no-repeat;
@@ -188,7 +188,7 @@
 :host-context([data-theme="dark"]) {
   .notion-hero {
     background-color: #10101c;
-    background-image: url("../../../assets/home_banner_dark.jpg");
+    background-image: url("../../../assets/home_banner_dark.webp");
 
     &::after {
       background:

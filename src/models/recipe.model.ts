@@ -45,48 +45,52 @@ export const DIET_TAGS = [
 export const MEAL_TYPES = ["Śniadanie", "Obiad", "Podwieczorek", "Kolacja", "Przekąska"];
 
 export const RECIPE_IMAGE_ASSETS = [
-  "gnocchi-kurczak-szpinak.png",
-  "jajecznica-pomidory.png",
-  "jajko-na-twardo-z-ogorkiem.png",
-  "jogurt-chia-maliny.png",
-  "jogurt-kokos-maliny.png",
-  "kanapka-fasola.png",
-  "kanapki-hummus-ogorek.png",
-  "kanapki-pasta-jajeczna.png",
-  "kasza-feta-burak.png",
-  "kasza-gryczana-pieczarki.png",
-  "kasza-z-cieciorka-i-warzywami.png",
-  "koktajl-antyoksydanty.png",
-  "koktajl-truskawkowy.png",
-  "kurczak-grecki-ryz.png",
-  "makaron-kurczak-warzywa.png",
-  "makaron-pesto-pomidorki.png",
-  "makaron-ryzowy-z-indykiem.png",
-  "nachosy-tortilla.png",
-  "omlet-losos-szpinak.png",
-  "omlet-warzywa-ser.png",
-  "orzechy-czekolada.png",
-  "owsianka-nektarynka.png",
-  "owsianka-truskawki.png",
-  "owsianka-z-jablkiem-i-cynamonem.png",
-  "salatka-feta-oliwki.png",
-  "salatka-kasza-awokado.png",
-  "salatka-tunczyk.png",
-  "salatka-z-rukola-i-winogronem.png",
-  "serek-pomarancza.png",
-  "serek-wiejski-z-pomidorem.png",
-  "szakszuka.png",
-  "tarta-cukinia-ser.png",
-  "tortilla-szynka-warzywa.png",
-  "tosty-jajko-guacamole.png",
-  "tosty-z-serem-i-szynka.png",
-  "twarozek-papryka-slonecznik.png",
-  "wafle-banan-maslo.png",
-  "wafle-z-hummusem-i-rzodkiewka.png",
-  "zupa-krem-z-brokulow.png",
+  "gnocchi-kurczak-szpinak.webp",
+  "jajecznica-pomidory.webp",
+  "jajko-na-twardo-z-ogorkiem.webp",
+  "jogurt-chia-maliny.webp",
+  "jogurt-kokos-maliny.webp",
+  "kanapka-fasola.webp",
+  "kanapki-hummus-ogorek.webp",
+  "kanapki-pasta-jajeczna.webp",
+  "kasza-feta-burak.webp",
+  "kasza-gryczana-pieczarki.webp",
+  "kasza-z-cieciorka-i-warzywami.webp",
+  "koktajl-antyoksydanty.webp",
+  "koktajl-truskawkowy.webp",
+  "kurczak-grecki-ryz.webp",
+  "makaron-kurczak-warzywa.webp",
+  "makaron-pesto-pomidorki.webp",
+  "makaron-ryzowy-z-indykiem.webp",
+  "nachosy-tortilla.webp",
+  "omlet-losos-szpinak.webp",
+  "omlet-warzywa-ser.webp",
+  "orzechy-czekolada.webp",
+  "owsianka-nektarynka.webp",
+  "owsianka-truskawki.webp",
+  "owsianka-z-jablkiem-i-cynamonem.webp",
+  "salatka-feta-oliwki.webp",
+  "salatka-kasza-awokado.webp",
+  "salatka-tunczyk.webp",
+  "salatka-z-rukola-i-winogronem.webp",
+  "serek-pomarancza.webp",
+  "serek-wiejski-z-pomidorem.webp",
+  "szakszuka.webp",
+  "tarta-cukinia-ser.webp",
+  "tortilla-szynka-warzywa.webp",
+  "tosty-jajko-guacamole.webp",
+  "tosty-z-serem-i-szynka.webp",
+  "twarozek-papryka-slonecznik.webp",
+  "wafle-banan-maslo.webp",
+  "wafle-z-hummusem-i-rzodkiewka.webp",
+  "zupa-krem-z-brokulow.webp",
 ];
 
-export const FALLBACK_RECIPE_IMAGE = "assets/recipes/fallback-plate.png";
+export const FALLBACK_RECIPE_IMAGE = "assets/recipes/fallback-plate.webp";
+
+function normalizeLocalRecipeExtension(path: string): string {
+  return path.startsWith("assets/recipes/") ? path.replace(/\.png$/i, ".webp") : path;
+}
 
 export function resolveRecipeImageUrl(imageUrl?: string): string {
   if (!imageUrl || !imageUrl.trim()) {
@@ -101,15 +105,17 @@ export function resolveRecipeImageUrl(imageUrl?: string): string {
     return trimmed;
   }
   if (trimmed.startsWith("assets/")) {
-    return trimmed;
+    return normalizeLocalRecipeExtension(trimmed);
   }
   if (trimmed.startsWith("/assets/")) {
-    return trimmed.slice(1);
+    return normalizeLocalRecipeExtension(trimmed.slice(1));
   }
   if (trimmed.includes("assets/recipes/")) {
-    return "assets/recipes/" + trimmed.split("assets/recipes/").pop();
+    return normalizeLocalRecipeExtension(
+      "assets/recipes/" + trimmed.split("assets/recipes/").pop(),
+    );
   }
-  return `assets/recipes/${trimmed}`;
+  return normalizeLocalRecipeExtension(`assets/recipes/${trimmed}`);
 }
 
 export const formatDatePL = (date: Date): string => {

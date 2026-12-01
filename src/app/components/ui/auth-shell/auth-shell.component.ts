@@ -18,7 +18,7 @@ import { Component, Input } from "@angular/core";
           <div class="auth-visual">
             <div class="auth-visual__glow" aria-hidden="true"></div>
             <img
-              src="assets/presentation-header-cutout.png"
+              src="assets/presentation-header-cutout.webp"
               alt="Świeże owoce jagodowe i cytrusy — DietEtycznie"
               class="auth-visual__img"
             />
@@ -29,7 +29,7 @@ import { Component, Input } from "@angular/core";
       <!-- Right Form Panel -->
       <section class="auth-main">
         <img
-          src="assets/presentation-header-cutout.png"
+          src="assets/presentation-header-cutout.webp"
           alt=""
           aria-hidden="true"
           class="auth-mobile-bg"
