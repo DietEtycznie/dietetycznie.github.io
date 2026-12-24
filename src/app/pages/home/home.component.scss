@@ -38,8 +38,8 @@
     background:
       radial-gradient(
         400px 150px at 92% 0%,
-        rgba(208, 135, 168, 0.34) 0%,
-        rgba(208, 135, 168, 0.12) 48%,
+        rgba(232, 90, 160, 0.34) 0%,
+        rgba(232, 90, 160, 0.12) 48%,
         transparent 76%
       ),
       linear-gradient(
@@ -102,7 +102,7 @@
 
   &:focus-within {
     border-color: var(--accent-dark);
-    box-shadow: 0 0 0 3px rgba(208, 135, 168, 0.35);
+    box-shadow: 0 0 0 3px rgba(232, 90, 160, 0.35);
   }
 
   mat-icon {
@@ -194,8 +194,8 @@
       background:
         radial-gradient(
           400px 150px at 92% 0%,
-          rgba(208, 135, 168, 0.24) 0%,
-          rgba(208, 135, 168, 0.08) 48%,
+          rgba(232, 90, 160, 0.24) 0%,
+          rgba(232, 90, 160, 0.08) 48%,
           transparent 76%
         ),
         linear-gradient(
@@ -351,7 +351,7 @@
   background:
     radial-gradient(
       circle at calc(20% + var(--story-p) * 60%) 48%,
-      rgba(208, 135, 168, calc(var(--wave-p) * 0.34)),
+      rgba(232, 90, 160, calc(var(--wave-p) * 0.34)),
       transparent 54%
     ),
     radial-gradient(
@@ -517,7 +517,7 @@
 
     .cta-count {
       font-weight: 700;
-      color: color-mix(in srgb, #d087a8 calc(var(--wave-p) * 100%), #0b2db8);
+      color: color-mix(in srgb, #e85aa0 calc(var(--wave-p) * 100%), #0b2db8);
       white-space: nowrap;
     }
   }
@@ -563,7 +563,7 @@
   display: inline-block;
 
   &--good {
-    color: color-mix(in srgb, #d087a8 calc(var(--wave-p) * 100%), #0b2db8);
+    color: color-mix(in srgb, #e85aa0 calc(var(--wave-p) * 100%), #0b2db8);
   }
   &--avoid {
     color: #ff853d;
@@ -905,8 +905,8 @@
   background:
     radial-gradient(
       460px 440px at calc(50% + min(28vw, 345px)) 84%,
-      rgba(208, 135, 168, 0.38) 0%,
-      rgba(208, 135, 168, 0.16) 46%,
+      rgba(232, 90, 160, 0.38) 0%,
+      rgba(232, 90, 160, 0.16) 46%,
       transparent 76%
     ),
     radial-gradient(420px 280px at 18% 20%, rgba(252, 98, 3, 0.055) 0%, transparent 70%),
@@ -1352,8 +1352,8 @@
     border-bottom: 1px solid var(--border-subtle);
     background: radial-gradient(
       340px 300px at 50% 68%,
-      rgba(208, 135, 168, 0.38) 0%,
-      rgba(208, 135, 168, 0.14) 48%,
+      rgba(232, 90, 160, 0.38) 0%,
+      rgba(232, 90, 160, 0.14) 48%,
       transparent 76%
     );
     overflow: hidden;
