@@ -68,8 +68,8 @@ import { Component, Input } from "@angular/core";
         background:
           radial-gradient(
             900px 660px at 0% 0%,
-            rgba(230, 176, 210, 0.42) 0%,
-            rgba(230, 176, 210, 0.18) 46%,
+            rgba(232, 90, 160, 0.42) 0%,
+            rgba(232, 90, 160, 0.18) 46%,
             transparent 78%
           ),
           radial-gradient(
@@ -88,8 +88,8 @@ import { Component, Input } from "@angular/core";
         background:
           radial-gradient(
             900px 660px at 0% 0%,
-            rgba(230, 176, 210, 0.24) 0%,
-            rgba(230, 176, 210, 0.09) 46%,
+            rgba(232, 90, 160, 0.24) 0%,
+            rgba(232, 90, 160, 0.09) 46%,
             transparent 78%
           ),
           radial-gradient(
@@ -230,14 +230,14 @@ import { Component, Input } from "@angular/core";
           background:
             radial-gradient(
               440px 300px at 96% 0%,
-              rgba(230, 176, 210, 0.34) 0%,
-              rgba(230, 176, 210, 0.12) 48%,
+              rgba(232, 90, 160, 0.34) 0%,
+              rgba(232, 90, 160, 0.12) 48%,
               transparent 76%
             ),
             radial-gradient(
               380px 260px at 4% 100%,
               rgba(252, 98, 3, 0.1) 0%,
-              rgba(230, 176, 210, 0.08) 50%,
+              rgba(232, 90, 160, 0.08) 50%,
               transparent 76%
             ),
             var(--bg-paper);
